@@ -53,7 +53,7 @@ internal class PlayerTransformsNoodlePatch : IAffinity
 
 #if !PRE_V1_40_8
         if (____beatmapKey != null &&
-#if LATEST
+#if !PRE_V1_46_0
             ____beatmapKey.Value.characteristic.ContainsRotationEvents())
 #else
             ____beatmapKey.Value.beatmapCharacteristic.containsRotationEvents)

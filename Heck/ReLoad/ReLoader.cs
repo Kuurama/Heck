@@ -90,7 +90,7 @@ public class ReLoader : ITickable
         IDifficultyBeatmap difficultyBeatmap,
 #endif
         ReLoaderLoader reLoaderLoader,
-#if LATEST
+#if !PRE_V1_46_0
         StandardLevelScenesTransitionSetupData standardLevelScenesTransitionSetupDataSO,
 #else
         StandardLevelScenesTransitionSetupDataSO standardLevelScenesTransitionSetupDataSO,
@@ -212,7 +212,7 @@ public class ReLoader : ITickable
         ////IReadonlyBeatmapData beatmapData = _gameplayCoreSceneSetupData.transformedBeatmapData;
         BeatmapLevel beatmapLevel = _gameplayCoreSceneSetupData.beatmapLevel;
         BeatmapKey beatmapKey = _gameplayCoreSceneSetupData.beatmapKey;
-#if LATEST
+#if !PRE_V1_46_0
         IReadonlyBeatmapData beatmapData = _gameplayCoreSceneSetupData._beatmapDataLoader.LoadAndTransformAsync(
             beatmapKey,
             beatmapLevel,

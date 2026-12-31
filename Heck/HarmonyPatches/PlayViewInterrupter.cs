@@ -80,7 +80,7 @@ internal class PlayViewInterrupter : IAffinity
         Action beforeSceneSwitchCallback)
     {
         return new StartMultiplayerLevelParameters(
-#if LATEST
+#if !PRE_V1_46_0
 #pragma warning disable SA1114
             GameMode.Multiplayer,
 #pragma warning restore SA1114

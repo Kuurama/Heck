@@ -11,7 +11,7 @@ public class StartStandardLevelParameters
 {
     [UsedImplicitly]
     public StartStandardLevelParameters(
-#if LATEST
+#if !PRE_V1_46_0
         GameMode gameMode,
 #else
         string gameMode,
@@ -50,13 +50,16 @@ public class StartStandardLevelParameters
 #if !PRE_V1_37_1 && PRE_V1_44_1
         Action<DiContainer>? afterSceneSwitchCallback,
 #endif
-#if LATEST
+#if !PRE_V1_46_0
         Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? levelFinishedCallback,
 #else
         Action<StandardLevelScenesTransitionSetupDataSO, LevelCompletionResults>? levelFinishedCallback,
 #endif
 #if !V1_29_1
-    #if LATEST
+    #if !PRE_V1_47_0
+        Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? levelRestartedCallback,
+        IBeatmapLevelData? beatmapLevelData)
+    #elif V1_46_0
         Action<LevelScenesTransitionSetupData, LevelCompletionResults>? levelRestartedCallback,
         IBeatmapLevelData? beatmapLevelData)
     #else
@@ -104,7 +107,7 @@ public class StartStandardLevelParameters
 #endif
         LevelFinishedCallback = levelFinishedCallback;
         LevelRestartedCallback = levelRestartedCallback;
-#if !V1_29_1 && !LATEST
+#if !V1_29_1 && PRE_V1_46_0
         RecordingToolData = recordingToolData;
 #endif
 #if !PRE_V1_44_1
@@ -147,7 +150,7 @@ public class StartStandardLevelParameters
         BeforeSceneSwitchCallback = original.BeforeSceneSwitchCallback;
         LevelFinishedCallback = original.LevelFinishedCallback;
         LevelRestartedCallback = original.LevelRestartedCallback;
-#if !V1_29_1 && !LATEST
+#if !V1_29_1 && PRE_V1_46_0
         RecordingToolData = original.RecordingToolData;
 #endif
 #if !PRE_V1_44_1
@@ -155,7 +158,7 @@ public class StartStandardLevelParameters
 #endif
     }
 
-#if LATEST
+#if !PRE_V1_46_0
     public GameMode GameMode { get; }
 #else
     public string GameMode { get; }
@@ -209,17 +212,21 @@ public class StartStandardLevelParameters
     public Action<DiContainer>? AfterSceneSwitchCallback { get; }
 #endif
 
-#if LATEST
+#if !PRE_V1_46_0
     public Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? LevelFinishedCallback { get; }
 
+    #if !PRE_V1_47_0
+    public Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? LevelRestartedCallback { get; }
+    #else
     public Action<LevelScenesTransitionSetupData, LevelCompletionResults>? LevelRestartedCallback { get; }
+    #endif
 #else
     public Action<StandardLevelScenesTransitionSetupDataSO, LevelCompletionResults>? LevelFinishedCallback { get; }
 
     public Action<LevelScenesTransitionSetupDataSO, LevelCompletionResults>? LevelRestartedCallback { get; }
 #endif
 
-#if !V1_29_1 && !LATEST
+#if !V1_29_1 && PRE_V1_46_0
     public RecordingToolManager.SetupData? RecordingToolData { get; }
 #endif
 

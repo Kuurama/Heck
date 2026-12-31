@@ -41,7 +41,7 @@ public class UntransformedDataSaveCtorRedirect
     [HarmonyTargetMethod]
     private static IEnumerable<MethodBase> TargetMethods()
     {
-#if LATEST
+#if !PRE_V1_46_0
         MethodInfo[] standard = typeof(StandardLevelScenesTransitionSetupData).GetMethods();
         MethodInfo[] multiplayer = typeof(MultiplayerLevelScenesTransitionSetupData).GetMethods();
         MethodInfo[] mission = typeof(MissionLevelScenesTransitionSetupData).GetMethods();

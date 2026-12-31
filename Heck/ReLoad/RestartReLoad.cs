@@ -22,7 +22,7 @@ internal class ReLoadRestart : IAffinity
     [AffinityPatch(typeof(MenuTransitionsHelper), nameof(MenuTransitionsHelper.HandleMainGameSceneDidFinish))]
     private void Prefix(
         LevelCompletionResults levelCompletionResults,
-#if LATEST
+#if !PRE_V1_46_0
         StandardLevelScenesTransitionSetupData ____standardLevelScenesTransitionSetupData)
 #else
         StandardLevelScenesTransitionSetupDataSO ____standardLevelScenesTransitionSetupData)

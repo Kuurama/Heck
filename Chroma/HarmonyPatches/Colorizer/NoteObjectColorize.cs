@@ -56,7 +56,7 @@ internal class NoteObjectColorize : IAffinity, IDisposable
     [AffinityPostfix]
     [AffinityPatch(typeof(GameNoteController), nameof(GameNoteController.Init))]
     [AffinityPatch(typeof(BurstSliderGameNoteController), nameof(BurstSliderGameNoteController.Init))]
-    private void NoteColorize(GameNoteController __instance, NoteData noteData)
+    private void NoteColorize(NoteController __instance, NoteData noteData)
     {
         if (_config.NoteColoringDisabled)
         {

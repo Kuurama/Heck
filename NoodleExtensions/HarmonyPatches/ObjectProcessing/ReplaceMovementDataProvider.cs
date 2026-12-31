@@ -12,7 +12,7 @@ internal class ReplaceMovementDataProvider : IAffinity
             FieldAccessor<ObstacleControllerBase, IVariableMovementDataProvider>.GetAccessor(
                 nameof(ObstacleControllerBase._variableMovementDataProvider));
 
-#if !LATEST
+#if PRE_V1_46_0
     private static readonly FieldAccessor<NoteMovement, IVariableMovementDataProvider>.Accessor
         _noteMovementMovementDataProvider =
             FieldAccessor<NoteMovement, IVariableMovementDataProvider>.GetAccessor(
@@ -73,7 +73,7 @@ internal class ReplaceMovementDataProvider : IAffinity
         NoteJump noteJump = noteMovement._jump;
         NoteWaiting noteWaiting = noteMovement._waiting;
         NoodleMovementDataProvider newProvider = _noodleProviderPool.Spawn(noteData);
-#if !LATEST
+#if PRE_V1_46_0
         _noteMovementMovementDataProvider(ref noteMovement) = newProvider;
 #endif
         _noteFloorMovementMovementDataProvider(ref noteFloorMovement) = newProvider;

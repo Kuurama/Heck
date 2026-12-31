@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿#if PRE_V1_47_0
+using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -37,3 +38,4 @@ internal static class FollowedObstacleFiller
             .InstructionEnumeration();
     }
 }
+#endif

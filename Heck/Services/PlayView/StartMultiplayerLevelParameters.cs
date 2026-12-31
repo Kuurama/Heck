@@ -7,7 +7,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
 {
     [UsedImplicitly]
     public StartMultiplayerLevelParameters(
-#if LATEST
+#if !PRE_V1_46_0
         GameMode gameMode,
 #else
         string gameMode,
@@ -32,7 +32,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
         string backButtonText,
         bool useTestNoteCutSoundEffects,
         Action beforeSceneSwitchCallback,
-#if LATEST
+#if !PRE_V1_46_0
         Action<MultiplayerLevelScenesTransitionSetupData, MultiplayerResultsData> levelFinishedCallback,
 #else
         Action<MultiplayerLevelScenesTransitionSetupDataSO, MultiplayerResultsData> levelFinishedCallback,
@@ -77,7 +77,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
             null,
 #endif
             null,
-#if LATEST
+#if !PRE_V1_46_0
             null)
 #else
     #if !V1_29_1
@@ -123,7 +123,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
     #endif
 #endif
 
-#if LATEST
+#if !PRE_V1_46_0
     public Action<MultiplayerLevelScenesTransitionSetupData, MultiplayerResultsData>? MultiplayerLevelFinishedCallback
     {
         get;

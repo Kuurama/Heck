@@ -14,7 +14,7 @@ internal class MiscModuleActivator : IAffinity
     }
 
     [AffinityPrefix]
-#if LATEST
+#if !PRE_V1_46_0
     [AffinityPatch(
         typeof(MultiplayerLevelScenesTransitionSetupData),
         nameof(MultiplayerLevelScenesTransitionSetupData.Init))]
@@ -30,7 +30,7 @@ internal class MiscModuleActivator : IAffinity
     }
 
     [AffinityPrefix]
-#if LATEST
+#if !PRE_V1_46_0
     [AffinityPatch(
         typeof(TutorialScenesTransitionSetupData),
         nameof(TutorialScenesTransitionSetupData.Init))]

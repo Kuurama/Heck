@@ -164,26 +164,23 @@ internal class SaberPlayerMovementFix : IAffinity, IDisposable
         bottomPos = _origin.InverseTransformPoint(bottomPos);
     }
 
+    // Setup can run before Start creates the trail renderer.
     [AffinityPrefix]
-    [AffinityPatch(typeof(SaberTrail), nameof(SaberTrail.Setup))]
-    private void CreateSaberMovementData(
-        ref IBladeMovementData movementData,
-        SaberTrail __instance,
-        TrailRenderer ____trailRenderer)
+    [AffinityPatch(typeof(SaberTrail), nameof(SaberTrail.Init))]
+    private void ParentLocalTrail(SaberTrailRenderer ____trailRenderer)
     {
-        if (!_active)
-        {
-            return;
-        }
-
-        if (_local)
+        if (_active && _local)
         {
             _log.Debug("Parented saber trail to local space");
             ____trailRenderer.transform.SetParent(_origin.parent, false);
-            return;
         }
+    }
 
-        if (_worldMovementData.ContainsKey(movementData))
+    [AffinityPrefix]
+    [AffinityPatch(typeof(SaberTrail), nameof(SaberTrail.Setup))]
+    private void CreateSaberMovementData(ref IBladeMovementData movementData)
+    {
+        if (!_active || _local || _worldMovementData.ContainsKey(movementData))
         {
             return;
         }

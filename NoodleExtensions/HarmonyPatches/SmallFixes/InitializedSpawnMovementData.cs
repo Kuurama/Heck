@@ -25,7 +25,7 @@ internal class InitializedSpawnMovementData
             jumpOffsetYProvider,
             Vector3.right);
 
-#if LATEST
+#if !PRE_V1_46_0
         float minRelativeNoteJumpSpeed =
             BeatmapObjectSpawnControllerHelpers.GetMinRelativeNoteJumpSpeedUntilLastBeatmapObject(beatmapData);
 #else
@@ -71,7 +71,7 @@ internal class InitializedSpawnMovementData
              */
             .Start()
 #if !PRE_V1_40_8
-#if LATEST
+#if !PRE_V1_46_0
             /*
              * -- this._beatmapObjectSpawnMovementData.Init(this._initData.noteLinesCount, this._jumpOffsetYProvider, Vector3.right);
              * -- this._variableMovementDataProvider.Init(this._beatmapObjectSpawnMovementData.startHalfJumpDurationInBeats, this._beatmapObjectSpawnMovementData.maxHalfJumpDistance, this._initData.noteJumpMovementSpeed, BeatmapObjectSpawnControllerHelpers.GetMinRelativeNoteJumpSpeedUntilLastBeatmapObject(this._beatmapData), this._initData.beatsPerMinute, this._initData.noteJumpValueType, this._initData.noteJumpValue, this._beatmapObjectSpawnMovementData.centerPos, Vector3.forward);

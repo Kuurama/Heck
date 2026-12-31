@@ -320,7 +320,7 @@ public sealed class PlayViewManager : IDisposable
             _currentParameters.LevelFinishedCallback,
 #if !V1_29_1
             _currentParameters.LevelRestartedCallback,
-    #if LATEST
+    #if !PRE_V1_46_0
             _currentParameters.BeatmapLevelData);
     #else
         #if !PRE_V1_44_1

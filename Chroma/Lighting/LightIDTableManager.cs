@@ -46,7 +46,7 @@ internal class LightIDTableManager
         _log = log;
         _config = config;
         _environmentOverrideChecker = environmentOverrideChecker;
-#if LATEST
+#if !PRE_V1_46_0
         string environmentName = environmentSceneSetupData.environmentSerializedName;
 #else
         string environmentName = environmentSceneSetupData.environmentInfo.serializedName;

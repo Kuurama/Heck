@@ -193,7 +193,7 @@ public class LightColorizer
         Initialize(lightSwitchEventEffect._lightColor0Boost, 2);
         Initialize(lightSwitchEventEffect._lightColor1Boost, 3);
 
-#if LATEST
+#if !PRE_V1_46_0
         LightWithIdManager.LightMapData? lightMapData = lightManager._oldMapping[lightSwitchEventEffect.lightsId];
         if (lightMapData == null)
         {
@@ -248,7 +248,7 @@ public class LightColorizer
         }
     }
 
-#if LATEST
+#if !PRE_V1_46_0
     public LightWithIdManager.LightMapData LightMapData { get; }
 #else
     public IReadOnlyList<ILightWithId> Lights { get; }
@@ -266,7 +266,7 @@ public class LightColorizer
             // AAAAAA PROPAGATION STUFFF
             Dictionary<int, List<ILightWithId>> lightsPreGroup = new();
             TrackLaneRingsManager[] managers = Object.FindObjectsOfType<TrackLaneRingsManager>();
-#if LATEST
+#if !PRE_V1_46_0
             foreach (ILightWithId light in LightMapData.lightInstances)
 #else
             foreach (ILightWithId light in Lights)
@@ -349,7 +349,7 @@ public class LightColorizer
         foreach (int id in ids)
         {
             int newId = _tableManager.GetActiveTableValue(_lightId, id) ?? id;
-#if LATEST
+#if !PRE_V1_46_0
             ILightWithId? lightWithId = LightMapData.lightInstances.ElementAtOrDefault(newId);
 #else
             ILightWithId? lightWithId = Lights.ElementAtOrDefault(newId);

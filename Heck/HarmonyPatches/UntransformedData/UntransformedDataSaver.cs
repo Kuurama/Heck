@@ -53,7 +53,7 @@ public class HeckGameplayCoreSceneSetupData : GameplayCoreSceneSetupData
             original.environmentsListModel,
             original._allowNullBeatmapLevelData,
             original._beatmapLevelsModel,
-#if LATEST
+#if !PRE_V1_46_0
             original.beatmapLevelData)
 #else
             original.beatmapLevelData,
@@ -72,7 +72,7 @@ public class HeckGameplayCoreSceneSetupData : GameplayCoreSceneSetupData
         beatmapLevelData = original.beatmapLevelData;
     }
 
-#if LATEST
+#if !PRE_V1_46_0
     public IReadonlyBeatmapData UntransformedBeatmapData =>
         _untransformedBeatmapData ??=
             (IReadonlyBeatmapData?)((ICustomData?)transformedBeatmapData)?.customData["HECK_untransformedBeatmapData"] ??
@@ -90,7 +90,7 @@ public class HeckGameplayCoreSceneSetupData : GameplayCoreSceneSetupData
 
     // i hate gettype i hate gettype i hate gettype
     [HarmonyTranspiler]
-#if LATEST
+#if !PRE_V1_46_0
     [HarmonyPatch(typeof(ScenesTransitionSetupData), nameof(ScenesTransitionSetupData.InstallBindings))]
 #else
     [HarmonyPatch(typeof(ScenesTransitionSetupDataSO), nameof(ScenesTransitionSetupDataSO.InstallBindings))]
@@ -107,7 +107,7 @@ public class HeckGameplayCoreSceneSetupData : GameplayCoreSceneSetupData
             .InstructionEnumeration();
     }
 
-#if LATEST
+#if !PRE_V1_46_0
     // the untransformed beatmapdata is buried underneath like 3 async methods that would be hell to traverse
     // but what if we just kept a reference to the untransformed beatmapdata on the final beatmapdata itself?
     // if its stupid but it works, is it really that stupid?

@@ -58,7 +58,7 @@ internal static class ProcessNotesNoodleDataInTimeRow
     [HarmonyPostfix]
     [HarmonyPatch(nameof(BeatmapObjectsInTimeRowProcessor.HandleCurrentTimeSliceAllNotesAndSlidersDidFinishTimeSlice))]
     private static void ProcessAllNotesInTimeRowPatch(
-        NoodleBeatmapObjectsInTimeRowProcessor __instance,
+        BeatmapObjectsInTimeRowProcessor __instance,
         int ____numberOfLines,
         object allObjectsTimeSlice)
     {
@@ -280,7 +280,7 @@ internal static class ProcessNotesNoodleDataInTimeRow
     [HarmonyPrefix]
     [HarmonyPatch(nameof(BeatmapObjectsInTimeRowProcessor.HandleCurrentTimeSliceColorNotesDidFinishTimeSlice))]
     private static void ProcessColorNotesInTimeRowPatch(
-        NoodleBeatmapObjectsInTimeRowProcessor __instance,
+        BeatmapObjectsInTimeRowProcessor __instance,
         int ____numberOfLines,
         object currentTimeSlice)
     {

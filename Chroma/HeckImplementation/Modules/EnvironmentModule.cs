@@ -103,7 +103,7 @@ internal class EnvironmentModule : IModule
         bool dependency)
     {
 #if !PRE_V1_37_1
-    #if LATEST
+    #if !PRE_V1_46_0
         EnvironmentName environmentName = beatmapLevel.GetEnvironmentName(beatmapKey);
     #else
         EnvironmentName environmentName = beatmapLevel.GetEnvironmentName(

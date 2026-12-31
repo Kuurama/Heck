@@ -39,7 +39,7 @@ internal class MissionModuleActivator : IInitializable
     [HarmonyTargetMethods]
     private static IEnumerable<MethodBase> TargetMethods()
     {
-#if LATEST
+#if !PRE_V1_46_0
         return typeof(MissionLevelScenesTransitionSetupData)
             .GetMethods()
             .Where(n => n.Name == nameof(MissionLevelScenesTransitionSetupData.Init));

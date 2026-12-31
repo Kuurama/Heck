@@ -29,7 +29,7 @@ internal class LightWithIdRegisterer : IAffinity
     internal void ForceUnregister(ILightWithId lightWithId)
     {
         int lightId = lightWithId.lightId;
-#if LATEST
+#if !PRE_V1_46_0
         ILightWithId[] lights = _lightWithIdManager._oldMapping[lightId].lightInstances;
 #else
         List<ILightWithId> lights = _lightWithIdManager._lights[lightId];
@@ -53,7 +53,7 @@ internal class LightWithIdRegisterer : IAffinity
         _requestedIds[lightWithId] = id;
     }
 
-#if LATEST
+#if !PRE_V1_46_0
     // too lazy to make a transpiler
     [AffinityPrefix]
     [AffinityPatch(
@@ -69,6 +69,7 @@ internal class LightWithIdRegisterer : IAffinity
         ref bool ____didChangeSomeColorsThisFrame)
     {
         lightMapData.color = color;
+        lightMapData.hasColor = true;
         ____didChangeSomeColorsThisFrame = true;
         foreach (ILightWithId lightWithId in lightMapData.lightInstances)
         {
@@ -114,7 +115,7 @@ internal class LightWithIdRegisterer : IAffinity
         return false;
     }
 
-#if LATEST
+#if !PRE_V1_46_0
     [AffinityPrefix]
     [AffinityPatch(typeof(LightWithIdManager), nameof(LightWithIdManager.RegisterLight))]
     private void Prefix(
@@ -168,7 +169,7 @@ internal class LightWithIdRegisterer : IAffinity
         array2[lightInstances.Length] = lightWithId;
         lightMapData.lightInstances = array2;
 
-        int index = array2.Length;
+        int index = lightInstances.Length;
         if (_needToRegister.Remove(lightWithId))
         {
             int? tableId = _requestedIds.TryGetValue(lightWithId, out int value) ? value : null;

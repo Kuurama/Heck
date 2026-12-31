@@ -42,7 +42,7 @@ internal class StandardModuleActivator : IInitializable
     [HarmonyTargetMethods]
     private static IEnumerable<MethodBase> TargetMethods()
     {
-#if LATEST
+#if !PRE_V1_46_0
         return typeof(StandardLevelScenesTransitionSetupData)
             .GetMethods()
             .Where(n => n.Name == nameof(StandardLevelScenesTransitionSetupData.Init));
