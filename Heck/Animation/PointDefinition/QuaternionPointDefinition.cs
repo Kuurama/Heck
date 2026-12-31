@@ -11,7 +11,10 @@ public class QuaternionPointDefinition : PointDefinition<Quaternion>
     private const int ARRAY_SIZE = 3;
 
     internal QuaternionPointDefinition(IReadOnlyCollection<object> list)
-        : base(list)
+        // A flat rotation can already include its time. Keep it as one keyframe.
+        : base(list.Count == ARRAY_SIZE + 1 && list.All(n => n is double or float or long or int)
+            ? [list.ToList()]
+            : list)
     {
     }
 
